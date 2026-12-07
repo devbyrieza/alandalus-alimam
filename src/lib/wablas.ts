@@ -315,12 +315,8 @@ Berikut jadwal seleksi masuk Anda:
 🕐 *Waktu:* {{waktu}}
 📍 *Tempat:* {{tempat}}
 
-📝 *Persiapan:*
-• Kartu peserta (download di dashboard)
-• Alat tulis
-
 ⚠️ *Penting:*
-• Hadir 30 menit sebelum tes
+• Hadir tepat waktu
 • Berpakaian sopan dan rapi
 • Berdoa dan persiapkan diri
 
