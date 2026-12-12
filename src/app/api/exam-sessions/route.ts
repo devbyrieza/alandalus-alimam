@@ -151,9 +151,11 @@ export async function GET(request: Request) {
       const isPendaftarPutra = jkPendaftar === "L" || jkPendaftar === "LAKI-LAKI" || jkPendaftar.includes("PUTRA");
 
       const availableSessions = sessions.filter((s) => {
+        const category = getExamCategory(s.title || "");
         const creatorJk = s.creator?.jenis_kelamin?.toUpperCase() || "";
         let genderMatch = true;
-        if (creatorJk) {
+        // Wawancara Calon Orang Tua/Wali (W_ORTU) tidak dibatasi jenis kelamin calon santri
+        if (category !== "W_ORTU" && creatorJk) {
           const isCreatorPutra = creatorJk === "L" || creatorJk === "LAKI-LAKI" || creatorJk.includes("PUTRA");
           genderMatch = isCreatorPutra === isPendaftarPutra;
         }

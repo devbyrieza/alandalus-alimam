@@ -602,8 +602,10 @@ export async function GET(request: Request) {
         }
       }
 
-      // Filter gender penguji jika relevan dengan pendaftar
-      if (pendaftar.jenis_kelamin && s.creator?.jenis_kelamin) {
+      // Filter gender penguji jika relevan dengan pendaftar.
+      // Wawancara Calon Orang Tua/Wali (W_ORTU) mendampingi orang tua/wali,
+      // sehingga tidak boleh dibatasi oleh jenis kelamin calon santri.
+      if (cat !== "W_ORTU" && pendaftar.jenis_kelamin && s.creator?.jenis_kelamin) {
         const pJk = pendaftar.jenis_kelamin.toUpperCase();
         const isPutra = pJk === "L" || pJk === "LAKI-LAKI" || pJk.includes("PUTRA");
         const cJk = s.creator.jenis_kelamin.toUpperCase();

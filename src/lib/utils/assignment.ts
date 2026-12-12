@@ -182,8 +182,9 @@ export async function getLeastLoadedExaminerFromPool(
     // Jika bukan sesi admin, pastikan penguji tidak sedang ada jadwal di jam yang sama
     if (!isCreatorAdmin && busyExaminerIds.has(s.created_by)) return false;
 
-    // Filter gender penguji jika tersedia
-    if (pendaftarGender && s.creator?.jenis_kelamin) {
+    // Filter gender penguji jika tersedia.
+    // W_ORTU (wawancara orang tua/wali) tidak dibatasi jenis kelamin calon santri.
+    if (category !== "W_ORTU" && pendaftarGender && s.creator?.jenis_kelamin) {
       const creatorJk = s.creator.jenis_kelamin.toUpperCase();
       const isCreatorPutra =
         creatorJk === "L" || creatorJk === "LAKI-LAKI" || creatorJk.includes("PUTRA");
@@ -295,7 +296,7 @@ export async function getLeastLoadedExaminerFromPool(
 
       const freeProfiles = eligibleProfiles.filter((p) => {
         if (busyExaminerIds.has(p.id)) return false;
-        if (pendaftarGender && p.jenis_kelamin) {
+        if (category !== "W_ORTU" && pendaftarGender && p.jenis_kelamin) {
           const pJk = p.jenis_kelamin.toUpperCase();
           const isProfPutra = pJk === "L" || pJk === "LAKI-LAKI" || pJk.includes("PUTRA");
           if (isProfPutra !== isPendaftarPutra) return false;
